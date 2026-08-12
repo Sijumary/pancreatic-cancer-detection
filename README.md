@@ -162,6 +162,7 @@ It is **not intended for clinical use or medical diagnosis**.
 ## 🙌 Author
 
 **Siju Johnson**
-AI / Machine Learning Engineer
+
+AI / Machine Learning Engineering learner and Enthusiastic for chaos
 
 
