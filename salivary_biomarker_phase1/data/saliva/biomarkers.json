@@ -1,0 +1,134 @@
+[
+  {
+    "biomarker_id": "SBM001",
+    "protein_name": "Keratin, type I cytoskeletal 14",
+    "common_name": "Cytokeratin-14",
+    "gene_symbol": "KRT14",
+    "uniprot_accession": "P02533",
+    "organism": "Homo sapiens",
+    "sample_matrix": [
+      "oral fluid",
+      "saliva"
+    ],
+    "candidate_origin": "Deutsch et al. (2020), oral-fluid proteomics study",
+    "evidence_category": "discovery_candidate",
+    "evidence_status": "exploratory_not_clinically_validated",
+    "assay_methods_to_investigate": [
+      "targeted ELISA feasibility",
+      "Western blot",
+      "targeted mass spectrometry"
+    ],
+    "known_confounders_to_review": [
+      "oral epithelial cell contribution",
+      "oral inflammation",
+      "sample processing"
+    ],
+    "notes": "Included in the five-protein candidate panel reported by the cited exploratory study. Not an established diagnostic marker."
+  },
+  {
+    "biomarker_id": "SBM002",
+    "protein_name": "Lactoperoxidase",
+    "common_name": "Salivary peroxidase",
+    "gene_symbol": "LPO",
+    "uniprot_accession": "P22079",
+    "organism": "Homo sapiens",
+    "sample_matrix": [
+      "oral fluid",
+      "saliva"
+    ],
+    "candidate_origin": "Deutsch et al. (2020), oral-fluid proteomics study",
+    "evidence_category": "discovery_candidate",
+    "evidence_status": "exploratory_not_clinically_validated",
+    "assay_methods_to_investigate": [
+      "targeted ELISA feasibility",
+      "activity assay",
+      "targeted mass spectrometry"
+    ],
+    "known_confounders_to_review": [
+      "oral hygiene",
+      "oral microbiome",
+      "salivary flow",
+      "inflammation"
+    ],
+    "notes": "Included in the five-protein candidate panel. LPO is also a normal salivary antimicrobial protein, so disease specificity must be tested."
+  },
+  {
+    "biomarker_id": "SBM003",
+    "protein_name": "Keratin, type I cytoskeletal 16",
+    "common_name": "Cytokeratin-16",
+    "gene_symbol": "KRT16",
+    "uniprot_accession": "P08779",
+    "publication_reported_accession": "P08730",
+    "organism": "Homo sapiens",
+    "sample_matrix": [
+      "oral fluid",
+      "saliva"
+    ],
+    "candidate_origin": "Deutsch et al. (2020), oral-fluid proteomics study",
+    "evidence_category": "discovery_candidate",
+    "evidence_status": "exploratory_not_clinically_validated",
+    "assay_methods_to_investigate": [
+      "targeted ELISA feasibility",
+      "Western blot",
+      "targeted mass spectrometry"
+    ],
+    "known_confounders_to_review": [
+      "oral epithelial cell contribution",
+      "oral inflammation",
+      "sample processing"
+    ],
+    "notes": "Accession discrepancy requires review: the paper's text reports P08730 for KRT16, whereas the current UniProt human KRT16 entry is P08779. Preserve both values and resolve against the original protein-identification records before ordering an assay."
+  },
+  {
+    "biomarker_id": "SBM004",
+    "protein_name": "Keratin, type I cytoskeletal 17",
+    "common_name": "Cytokeratin-17",
+    "gene_symbol": "KRT17",
+    "uniprot_accession": "Q04695",
+    "organism": "Homo sapiens",
+    "sample_matrix": [
+      "oral fluid",
+      "saliva"
+    ],
+    "candidate_origin": "Deutsch et al. (2020), oral-fluid proteomics study",
+    "evidence_category": "discovery_candidate",
+    "evidence_status": "exploratory_not_clinically_validated",
+    "assay_methods_to_investigate": [
+      "targeted ELISA feasibility",
+      "Western blot",
+      "targeted mass spectrometry"
+    ],
+    "known_confounders_to_review": [
+      "oral epithelial cell contribution",
+      "oral inflammation",
+      "sample processing"
+    ],
+    "notes": "Included in the five-protein candidate panel reported by the cited exploratory study. Not an established diagnostic marker."
+  },
+  {
+    "biomarker_id": "SBM005",
+    "protein_name": "Peptidyl-prolyl cis-trans isomerase B",
+    "common_name": "Cyclophilin B",
+    "gene_symbol": "PPIB",
+    "uniprot_accession": "P23284",
+    "organism": "Homo sapiens",
+    "sample_matrix": [
+      "oral fluid",
+      "saliva"
+    ],
+    "candidate_origin": "Deutsch et al. (2020), oral-fluid proteomics study",
+    "evidence_category": "discovery_candidate",
+    "evidence_status": "exploratory_not_clinically_validated",
+    "assay_methods_to_investigate": [
+      "targeted ELISA feasibility",
+      "Western blot",
+      "targeted mass spectrometry"
+    ],
+    "known_confounders_to_review": [
+      "cellular contamination",
+      "sample processing",
+      "protein degradation"
+    ],
+    "notes": "Included in the five-protein candidate panel reported by the cited exploratory study. Not an established diagnostic marker."
+  }
+]
