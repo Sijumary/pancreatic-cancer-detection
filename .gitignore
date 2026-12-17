@@ -1,19 +1,46 @@
-# Python
+# Byte-compiled / optimized / DLL files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
 
-# Virtual env
-medical_ai/
+# Virtual environments
 venv/
+.venv/
+env/
+medical_ai/
+medical_env/
 
-# Medical datasets (VERY IMPORTANT)
+# Medical datasets & processed artifacts (never commit raw/sliced patient data)
 data/
 processed_dataset/
-
-# Large files
+tumor_dataset/
+outputs/
 *.nii
 *.nii.gz
+*.dcm
 
-# IDE
+# Model weights & serialized artifacts (host via GitHub Releases / Hugging Face Hub)
+training/models/*.pth
+training/models/*.pt
+models/*.pkl
+models/*.joblib
+*.pth
+*.pt
+*.pkl
+*.onnx
+
+# Logs & experiment tracking
+runs/
+wandb/
+mlruns/
+*.log
+
+# OS & IDE metadata
+.DS_Store
+._*
+Thumbs.db
 .vscode/
 .idea/

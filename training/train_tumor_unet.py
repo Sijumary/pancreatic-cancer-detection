@@ -1,54 +1,32 @@
-import torch
-from torch.utils.data import DataLoader
-import segmentation_models_pytorch as smp
+"""Train the pancreatic tumor segmentation U-Net using the unified trainer."""
 
-from tumor_dataset import TumorDataset
+from __future__ import annotations
 
-IMAGE_DIR = "tumor_dataset/images"
-MASK_DIR = "tumor_dataset/masks"
+import sys
+from pathlib import Path
 
-dataset = TumorDataset(IMAGE_DIR, MASK_DIR)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-train_loader = DataLoader(dataset, batch_size=4, shuffle=True, num_workers=0)
+from training.train_unet import build_arg_parser, train_segmentation_model
 
-model = smp.Unet(
-    encoder_name="resnet34",
-    encoder_weights="imagenet",
-    in_channels=1,
-    classes=1
-)
 
-device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-
-model = model.to(device)
-
-optimizer = torch.optim.Adam(model.parameters(), lr=1e-4)
-
-loss_fn = torch.nn.BCEWithLogitsLoss()
-
-EPOCHS = 10
-
-for epoch in range(EPOCHS):
-
-    total_loss = 0
-
-    for images, masks in train_loader:
-
-        images = images.to(device)
-        masks = masks.to(device)
-
-        preds = model(images)
-
-        loss = loss_fn(preds, masks)
-
-        optimizer.zero_grad()
-        loss.backward()
-        optimizer.step()
-
-        total_loss += loss.item()
-
-    print("Epoch", epoch+1, "Loss:", total_loss/len(train_loader), flush=True)
-
-torch.save(model.state_dict(), "training/models/tumor_unet.pth")
-
-print("Tumor model trained!")
+if __name__ == "__main__":
+    args = build_arg_parser(default_task="tumor").parse_args()
+    size = (args.img_size, args.img_size) if args.img_size > 0 else None
+    train_segmentation_model(
+        task=args.task,
+        image_dir=args.image_dir,
+        mask_dir=args.mask_dir,
+        manifest_csv=args.manifest,
+        save_path=args.save_path,
+        encoder_name=args.encoder,
+        in_channels=args.in_channels,
+        batch_size=args.batch_size,
+        epochs=args.epochs,
+        lr=args.lr,
+        patience=args.patience,
+        target_size=size,
+        seed=args.seed,
+    )

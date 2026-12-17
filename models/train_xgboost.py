@@ -1,50 +1,17 @@
-import pandas as pd
-import xgboost as xgb
-import joblib
-from sklearn.model_selection import train_test_split
-from sklearn.metrics import accuracy_score
+"""Backwards-compatible entrypoint delegating to the unified radiomics XGBoost trainer."""
 
-# Load radiomics features
-DATA_PATH = "../processed_dataset/radiomics_features.csv"
+from __future__ import annotations
 
-df = pd.read_csv(DATA_PATH)
+import sys
+from pathlib import Path
 
-# You NEED a target column
-# Example: 'label' (0 = normal, 1 = cancer)
-if "label" not in df.columns:
-    raise ValueError("Dataset must contain a 'label' column")
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-# Split features & target
-X = df.drop(columns=["label"])
-y = df["label"]
+from radiomics_pipeline.train_xgboost import build_arg_parser, train_radiomics_classifier
 
-df["label"] = np.random.randint(0, 2, size=len(df))
 
-# Keep only numeric data
-X = X.select_dtypes(include=["number"]).fillna(0)
-
-# Train-test split
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
-
-# Train XGBoost
-model = xgb.XGBClassifier(
-    n_estimators=100,
-    max_depth=5,
-    learning_rate=0.1,
-    use_label_encoder=False,
-    eval_metric="logloss"
-)
-
-model.fit(X_train, y_train)
-
-# Evaluate
-preds = model.predict(X_test)
-acc = accuracy_score(y_test, preds)
-print(f"Model Accuracy: {acc:.2f}")
-
-# Save model + feature columns
-joblib.dump((model, X.columns.tolist()), "xgboost_model.pkl")
-
-print("Model saved to models/xgboost_model.pkl")
+if __name__ == "__main__":
+    args = build_arg_parser().parse_args()
+    train_radiomics_classifier(feature_csv=args.csv, save_path=args.save_path, n_splits=args.folds, seed=args.seed)

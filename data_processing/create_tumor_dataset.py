@@ -1,53 +1,66 @@
-import os
-import nibabel as nib
-import numpy as np
-import cv2
+"""Create tumor segmentation slice dataset (`label == 2`) using shared HU-windowed preprocessing."""
 
-IMAGE_DIR = "data/Task07_Pancreas/imagesTr"
-LABEL_DIR = "data/Task07_Pancreas/labelsTr"
+from __future__ import annotations
 
-OUT_IMG = "tumor_dataset/images"
-OUT_MASK = "tumor_dataset/masks"
+import argparse
+import sys
+from pathlib import Path
 
-os.makedirs(OUT_IMG, exist_ok=True)
-os.makedirs(OUT_MASK, exist_ok=True)
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
-slice_id = 0
+from config import (
+    DEFAULT_HU_MAX,
+    DEFAULT_HU_MIN,
+    DEFAULT_SEED,
+    RAW_IMAGES_DIR,
+    RAW_LABELS_DIR,
+    SPLITS_JSON,
+    TUMOR_IMAGES_DIR,
+    TUMOR_MANIFEST_CSV,
+    TUMOR_MASKS_DIR,
+)
+from data_processing.preprocess_dataset import run_preprocessing
 
-for file in os.listdir(IMAGE_DIR):
 
-    # Skip macOS / hidden files
-    if file.startswith("._") or file.startswith("."):
-        continue
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        description="Extract HU-windowed 2.5D/2D tumor segmentation dataset with patient-level splits."
+    )
+    parser.add_argument("--image-dir", type=Path, default=RAW_IMAGES_DIR, help="Input NIfTI imagesTr path.")
+    parser.add_argument("--label-dir", type=Path, default=RAW_LABELS_DIR, help="Input NIfTI labelsTr path.")
+    parser.add_argument("--out-images", type=Path, default=TUMOR_IMAGES_DIR, help="Output tumor slice PNG folder.")
+    parser.add_argument("--out-masks", type=Path, default=TUMOR_MASKS_DIR, help="Output binary tumor mask folder.")
+    parser.add_argument("--manifest", type=Path, default=TUMOR_MANIFEST_CSV, help="Output tumor CSV manifest.")
+    parser.add_argument("--splits", type=Path, default=SPLITS_JSON, help="Shared patient splits JSON.")
+    parser.add_argument("--hu-min", type=float, default=DEFAULT_HU_MIN)
+    parser.add_argument("--hu-max", type=float, default=DEFAULT_HU_MAX)
+    parser.add_argument("--context-slices", type=int, choices=[0, 1], default=1)
+    parser.add_argument(
+        "--neg-ratio",
+        type=float,
+        default=0.30,
+        help="Negative-to-positive slice ratio so tumor detector sees non-tumor slices.",
+    )
+    parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
+    return parser
 
-    # Process only NIfTI images
-    if not file.endswith(".nii.gz"):
-        continue
 
-    img_path = os.path.join(IMAGE_DIR, file)
-    label_path = os.path.join(LABEL_DIR, file)
-
-    print("Processing:", file)
-
-    img = nib.load(img_path).get_fdata()
-    label = nib.load(label_path).get_fdata()
-
-    for i in range(img.shape[2]):
-
-        image_slice = img[:, :, i]
-        label_slice = label[:, :, i]
-
-        # tumor mask
-        tumor_mask = (label_slice == 2).astype(np.uint8)
-
-        if tumor_mask.sum() == 0:
-            continue
-
-        image_slice = cv2.normalize(image_slice, None, 0, 255, cv2.NORM_MINMAX)
-
-        cv2.imwrite(f"{OUT_IMG}/{slice_id}.png", image_slice)
-        cv2.imwrite(f"{OUT_MASK}/{slice_id}.png", tumor_mask * 255)
-
-        slice_id += 1
-
-print("Tumor dataset slices:", slice_id)
+if __name__ == "__main__":
+    args = build_arg_parser().parse_args()
+    run_preprocessing(
+        image_dir=args.image_dir,
+        label_dir=args.label_dir,
+        out_image_dir=args.out_images,
+        out_mask_dir=args.out_masks,
+        out_multiclass_dir=None,
+        manifest_path=args.manifest,
+        splits_path=args.splits,
+        target_mode="tumor",
+        hu_min=args.hu_min,
+        hu_max=args.hu_max,
+        context_slices=args.context_slices,
+        neg_ratio=args.neg_ratio,
+        seed=args.seed,
+    )

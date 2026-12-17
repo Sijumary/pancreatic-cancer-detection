@@ -1,0 +1,18 @@
+# Standardized PyRadiomics settings for Abdominal Portal-Venous CT
+setting:
+  binWidth: 25
+  resampledPixelSpacing: [1.0, 1.0, 1.0]
+  interpolator: sitkBSpline
+  resegmentRange: [-150, 300]
+  normalize: false
+  correctMask: true
+
+imageType:
+  Original: {}
+
+featureClass:
+  shape:
+  firstorder:
+  glcm:
+  glrlm:
+  glszm:
